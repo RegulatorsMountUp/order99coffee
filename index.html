@@ -105,6 +105,7 @@
   .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:22px; }
   .seg button { background:transparent; color:var(--cream); border:1px solid var(--line); border-radius:10px; padding:14px; font:600 15px/1 var(--sans); cursor:pointer; transition:all .2s; }
   .seg button.on { border-color:var(--gold); background:rgba(201,162,75,.1); }
+  .seg.three { grid-template-columns:1fr 1fr 1fr; }
   .opt { display:block; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:10px; cursor:pointer; transition:border-color .2s, background .2s; }
   .opt.on { border-color:var(--gold); background:rgba(201,162,75,.07); }
   .opt .top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
@@ -301,11 +302,18 @@
     </div>
 
     <div class="panel rv">
-      <div class="crumbs">Dark roast &middot; 12 oz (340 g)</div>
-      <h2>ORDER 99 Dark Roast</h2>
+      <div class="crumbs" id="crumbs">Dark roast &middot; 12 oz (340 g)</div>
+      <h2 id="rname">ORDER 99 Dark Roast</h2>
       <div class="price"><span class="now" id="price">$17.99</span><s id="was">$19.99</s></div>
       <div class="first" id="first">First delivery $14.40 with FIRST20, then $17.99 every delivery.</div>
-      <ul class="notes"><li>Toffee</li><li>Baker's chocolate</li><li>Caramelized sugar</li></ul>
+      <ul class="notes" id="notes"><li>Toffee</li><li>Baker's chocolate</li><li>Caramelized sugar</li></ul>
+
+      <p class="lbl">Roast</p>
+      <div class="seg three" id="roast">
+        <button class="on" data-r="dark">Dark</button>
+        <button data-r="medium">Medium</button>
+        <button data-r="decaf">Decaf</button>
+      </div>
 
       <p class="lbl">Grind</p>
       <div class="seg" id="grind">
@@ -473,7 +481,12 @@
 <script>
 (function(){
   var SHOP = 'https://mgs5du-zt.myshopify.com';
-  var st = { v:'68655893643375', mode:'sub', plan:'6924927087', q:1 };
+  var ROASTS = {
+    dark:   { name:'ORDER 99 Dark Roast',   crumb:'Dark roast',         notes:['Toffee',"Baker's chocolate",'Caramelized sugar'], v:['68655893643375','68655893676143'] },
+    medium: { name:'ORDER 99 Medium Roast', crumb:'Medium roast',       notes:['Toffee','Dark chocolate','Citrus'],               v:['69008065593455','69008065626223'] },
+    decaf:  { name:'ORDER 99 Decaf',        crumb:'Decaf medium roast', notes:['Earthy','Herbal','Dark chocolate'],               v:['69008130998383','69008131031151'] }
+  };
+  var st = { r:'dark', g:0, v:'68655893643375', mode:'sub', plan:'6924927087', q:1 };
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   function money(n){ return '$' + n.toFixed(2); }
@@ -489,7 +502,16 @@
     var add = '/cart/add?id=' + st.v + '&quantity=' + st.q + (st.mode === 'sub' ? '&selling_plan=' + st.plan : '');
     $('#add').href = SHOP + '/discount/FIRST20?redirect=' + encodeURIComponent(add);
   }
-  $$('#grind button').forEach(function(b){ b.onclick = function(){ $$('#grind button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); st.v = b.dataset.v; render(); }; });
+  function setRoast(){
+    var R = ROASTS[st.r];
+    st.v = R.v[st.g];
+    $('#rname').textContent = R.name;
+    $('#crumbs').innerHTML = R.crumb + ' &middot; 12 oz (340 g)';
+    $('#notes').innerHTML = R.notes.map(function(n){ return '<li>' + n + '</li>'; }).join('');
+    render();
+  }
+  $$('#roast button').forEach(function(b){ b.onclick = function(){ $$('#roast button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); st.r = b.dataset.r; setRoast(); }; });
+  $$('#grind button').forEach(function(b, i){ b.onclick = function(){ $$('#grind button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); st.g = i; setRoast(); }; });
   $$('.opt').forEach(function(o){ o.onclick = function(e){ $$('.opt').forEach(function(x){ x.classList.remove('on'); }); o.classList.add('on'); st.mode = o.dataset.mode; render(); }; });
   $$('#freq button').forEach(function(b){ b.onclick = function(e){ e.stopPropagation(); $$('#freq button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); st.plan = b.dataset.p; render(); }; });
   $('#minus').onclick = function(){ if (st.q > 1) { st.q--; render(); } };
