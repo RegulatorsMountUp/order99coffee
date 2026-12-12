@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://order99coffee.com/sitemap.xml
