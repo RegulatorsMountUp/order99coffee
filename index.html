@@ -146,6 +146,12 @@
   .tier .t { font:400 22px/1.1 var(--serif); }
   .tier .d { font-size:14px; color:#6b5f50; }
   .tier .p { text-align:right; font:400 24px/1 var(--serif); white-space:nowrap; }
+  .mugbuy { margin-top:16px; }
+  .mug { display:grid; grid-template-columns:130px 1fr; gap:22px; align-items:center; margin-top:34px; padding-top:30px; border-top:1px solid #ddd0b9; }
+  .mug img { width:100%; height:auto; border-radius:14px; background:#fff; }
+  .mug > div > .t { font:400 26px/1.1 var(--serif); margin-bottom:6px; }
+  .mug > div > .d { font-size:15px; color:#6b5f50; margin:0 0 14px; }
+  @media (max-width:600px) { .mug { grid-template-columns:1fr; } .mug img { max-width:220px; } }
   .tier .p small { display:block; font:800 11px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#9a7428; margin-top:6px; }
   .light .fine { color:#6b5f50; }
 
@@ -249,7 +255,7 @@
 </head>
 <body>
 
-<div class="bar">First order? <b>FIRST20</b> takes 20% off, and every button below applies it for you. Free shipping on orders of $35.98 or more.</div>
+<div class="bar">First order? <b>FIRST20</b> takes 20% off, and every button below applies it for you. Free shipping on coffee orders of $35.98 or more.</div>
 
 <header class="nav">
   <div class="wrap">
@@ -368,6 +374,20 @@
         <a class="tier" href="https://mgs5du-zt.myshopify.com/cart/68655893643375:2,68655893676143:1?discount=FIRST20"><span><span class="t">Mixed box</span><br><span class="d">Two whole bean, one ground</span></span><span class="p">$59.97<small>Ships free</small></span></a>
       </div>
       <p class="fine">Prices before the FIRST20 discount. Allow about 3 to 4 business days to roast and pack, plus 3 to 4 days in transit.</p>
+      <div class="mug">
+        <img src="mug.jpg" alt="Black ORDER 99 mug: Veteran Owned, ORDER 99" width="900" height="900" loading="lazy">
+        <div>
+          <div class="t">Add the mug</div>
+          <p class="d">Black 11 oz ceramic. ORDER 99 on one side, &ldquo;Stand the watch. We kept the coffee.&rdquo; on the other.</p>
+        </div>
+      </div>
+      <div class="mugbuy">
+          <div class="tiers">
+            <a class="tier" href="https://mgs5du-zt.myshopify.com/cart/68655893643375:3,69008530800751:1?discount=FIRST20"><span><span class="t">Watch Box + mug</span><br><span class="d">Three bags, whole bean, and the mug</span></span><span class="p">$79.96<small>Mug ships $7.29</small></span></a>
+            <a class="tier" href="https://mgs5du-zt.myshopify.com/cart/69008530800751:1"><span><span class="t">Just the mug</span><br><span class="d">One black 11 oz mug</span></span><span class="p">$19.99<small>Ships $7.29</small></span></a>
+          </div>
+          <p class="fine">The mug is made to order by our print partner and ships separately from the coffee, $7.29. FIRST20 applies to the coffee, not the mug.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -451,7 +471,7 @@
       <details><summary>How does the subscription work?</summary><p>Pick every 2 or 4 weeks and pay $17.99 a bag instead of $19.99. Skip or cancel anytime from your account.</p></details>
       <details><summary>Whole bean or ground?</summary><p>Your choice. Whole bean keeps longer. Ground is ready for a drip machine.</p></details>
       <details><summary>Can I send the Watch Box as a gift?</summary><p>Yes. Choose a box, then enter their name and address as the shipping address at checkout.</p></details>
-      <details><summary>How do I get free shipping?</summary><p>Orders of $35.98 or more ship free, so 2 bags ship free whether you subscribe or buy once. Shipping drops to $0 at checkout, and on a subscription it stays free on every delivery.</p></details>
+      <details><summary>How do I get free shipping?</summary><p>Orders of $35.98 or more ship free, so 2 bags ship free whether you subscribe or buy once. Shipping drops to $0 at checkout, and on a subscription it stays free on every delivery. The mug is the one exception: it is made to order by our print partner and ships separately, $7.29.</p></details>
       <details><summary>Where do you ship?</summary><p>U.S. addresses only for now.</p></details>
       <details><summary>Who is behind it?</summary><p>ORDER 99 is owned by a U.S. Navy veteran and sold by Forward Rank Holdings LLC in Tulsa, Oklahoma.</p></details>
     </div>
